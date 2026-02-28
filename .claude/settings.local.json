@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip:*)",
+      "Bash(ollama:*)",
+      "Bash(docker --version:*)",
+      "Bash(python -m data.bootstrap.generate_ecommerce:*)",
+      "Bash(python -m data.bootstrap.generate_docs:*)",
+      "Bash(python -m data.bootstrap.build_indices:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python -c:*)",
+      "Bash(find . -name \"*.py\" -not -path \"./.git/*\" -not -path \"*__pycache__*\" -exec wc -l {} +)",
+      "Bash(python -m eval.runner)",
+      "Bash(wc -l data/eval/*.jsonl)",
+      "Bash(for d in src/priceopt src/priceopt/data src/priceopt/forecasting src/priceopt/elasticity src/priceopt/optimization src/priceopt/simulation api dashboard tests tests/unit tests/integration scripts experiments)",
+      "Bash(do touch \"/c/Users/HP/Downloads/PriceOptAI/$d/__init__.py\")",
+      "Bash(done)"
+    ]
+  }
+}

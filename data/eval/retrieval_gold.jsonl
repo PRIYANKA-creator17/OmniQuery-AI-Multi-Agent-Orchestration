@@ -1,0 +1,15 @@
+{"query": "What is the remote work policy?", "relevant_doc_ids": [0], "route": "vector"}
+{"query": "How many days of annual leave do employees get?", "relevant_doc_ids": [1], "route": "vector"}
+{"query": "How do I reset my password?", "relevant_doc_ids": [6], "route": "vector"}
+{"query": "What is the VPN server address?", "relevant_doc_ids": [5], "route": "vector"}
+{"query": "How do I set up multi-factor authentication?", "relevant_doc_ids": [9], "route": "vector"}
+{"query": "What are the SLA uptime guarantees?", "relevant_doc_ids": [14], "route": "vector"}
+{"query": "How should I handle a data breach under GDPR?", "relevant_doc_ids": [15], "route": "vector"}
+{"query": "What is the expense reimbursement limit for travel?", "relevant_doc_ids": [4], "route": "vector"}
+{"query": "How do I request new software installation?", "relevant_doc_ids": [7], "route": "vector"}
+{"query": "What are the data classification levels?", "relevant_doc_ids": [16], "route": "vector"}
+{"query": "Explain the performance review process", "relevant_doc_ids": [3], "route": "vector"}
+{"query": "What is the incident severity classification?", "relevant_doc_ids": [12], "route": "vector"}
+{"query": "How does customer onboarding work?", "relevant_doc_ids": [13], "route": "vector"}
+{"query": "What are the code of conduct rules?", "relevant_doc_ids": [2], "route": "vector"}
+{"query": "How are vendor risks assessed?", "relevant_doc_ids": [17], "route": "vector"}

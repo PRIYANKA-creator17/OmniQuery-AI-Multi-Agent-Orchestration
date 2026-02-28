@@ -1,0 +1,12 @@
+{"query": "What are the top 5 products by total revenue?", "sql": "SELECT p.name, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.id GROUP BY p.id ORDER BY revenue DESC LIMIT 5", "db": "ecommerce"}
+{"query": "How many orders were placed in 2024?", "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2024%'", "db": "ecommerce"}
+{"query": "What is the average product rating by category?", "sql": "SELECT c.name, ROUND(AVG(r.rating), 2) AS avg_rating FROM reviews r JOIN products p ON r.product_id = p.id JOIN categories c ON p.category_id = c.id GROUP BY c.id ORDER BY avg_rating DESC", "db": "ecommerce"}
+{"query": "Which customers have placed more than 10 orders?", "sql": "SELECT c.first_name, c.last_name, COUNT(o.id) AS order_count FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id HAVING order_count > 10 ORDER BY order_count DESC", "db": "ecommerce"}
+{"query": "What is the total revenue per month in 2024?", "sql": "SELECT SUBSTR(order_date, 1, 7) AS month, ROUND(SUM(total), 2) AS revenue FROM orders WHERE order_date LIKE '2024%' GROUP BY month ORDER BY month", "db": "ecommerce"}
+{"query": "How many products are in each category?", "sql": "SELECT c.name, COUNT(p.id) AS product_count FROM categories c LEFT JOIN products p ON p.category_id = c.id GROUP BY c.id ORDER BY product_count DESC", "db": "ecommerce"}
+{"query": "What is the average order value?", "sql": "SELECT ROUND(AVG(total), 2) AS avg_order_value FROM orders WHERE status = 'completed'", "db": "ecommerce"}
+{"query": "Which are the top 3 cities by number of customers?", "sql": "SELECT city, COUNT(*) AS num_customers FROM customers GROUP BY city ORDER BY num_customers DESC LIMIT 3", "db": "ecommerce"}
+{"query": "Show products with no reviews", "sql": "SELECT p.name, p.price FROM products p LEFT JOIN reviews r ON r.product_id = p.id WHERE r.id IS NULL", "db": "ecommerce"}
+{"query": "What percentage of orders are cancelled?", "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS cancel_pct FROM orders", "db": "ecommerce"}
+{"query": "List the 10 most expensive products", "sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 10", "db": "ecommerce"}
+{"query": "What is the total number of items sold per product?", "sql": "SELECT p.name, SUM(oi.quantity) AS total_sold FROM order_items oi JOIN products p ON oi.product_id = p.id GROUP BY p.id ORDER BY total_sold DESC LIMIT 20", "db": "ecommerce"}

@@ -1,0 +1,67 @@
+# OmniQuery-AI: one-command startup
+# Usage: docker compose up --build
+# Services start in dependency order: ollama -> model-pull -> api -> ui
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:11434/api/tags || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  model-pull:
+    image: curlimages/curl:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: >
+      sh -c "curl -sf -X POST http://ollama:11434/api/pull
+             -d '{\"name\": \"phi\"}'
+             --max-time 600"
+    restart: "no"
+
+  omniquery-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OMNIQUERY_LLM__BASE_URL=http://ollama:11434
+      - OMNIQUERY_LLM__MODEL=phi
+    restart: unless-stopped
+    depends_on:
+      model-pull:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import httpx; r=httpx.get('http://localhost:8000/health'); exit(0 if r.status_code==200 else 1)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  omniquery-ui:
+    build: .
+    command: ["python", "app.py"]
+    ports:
+      - "7860:7860"
+    environment:
+      - OMNIQUERY_LLM__BASE_URL=http://ollama:11434
+      - OMNIQUERY_LLM__MODEL=phi
+    restart: unless-stopped
+    depends_on:
+      omniquery-api:
+        condition: service_healthy
+
+volumes:
+  ollama_data:

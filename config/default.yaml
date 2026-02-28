@@ -1,0 +1,39 @@
+llm:
+  provider: "ollama"
+  model: "phi"
+  base_url: "http://localhost:11434"
+  temperature: 0.1
+  num_predict: 1024
+  request_timeout: 120
+
+embeddings:
+  model: "all-MiniLM-L6-v2"
+  device: "cpu"
+
+vector_store:
+  index_path: "data/processed/faiss_index"
+  search_k: 5
+  score_threshold: 1.2
+
+sql:
+  db_dir: "data/processed"
+  schema_registry: "data/processed/schema_registry.json"
+  query_timeout: 5
+  max_rows: 100
+
+router:
+  confidence_threshold: 0.5
+
+reflection:
+  max_iterations: 2
+  quality_threshold: 0.7
+
+api:
+  cors_origins:
+    - "http://localhost:7860"
+    - "http://localhost:8000"
+  max_concurrent_queries: 2
+  request_timeout: 300
+
+logging:
+  level: "INFO"

@@ -1,0 +1,35 @@
+{"query": "What is the remote work policy?", "expected_route": "vector"}
+{"query": "How many days of annual leave do employees get?", "expected_route": "vector"}
+{"query": "How do I reset my password?", "expected_route": "vector"}
+{"query": "What is the VPN server address?", "expected_route": "vector"}
+{"query": "How do I set up multi-factor authentication?", "expected_route": "vector"}
+{"query": "What are the SLA uptime guarantees?", "expected_route": "vector"}
+{"query": "How should I handle a data breach under GDPR?", "expected_route": "vector"}
+{"query": "What is the expense reimbursement limit for travel?", "expected_route": "vector"}
+{"query": "How do I request new software installation?", "expected_route": "vector"}
+{"query": "What are the data classification levels?", "expected_route": "vector"}
+{"query": "Explain the performance review process", "expected_route": "vector"}
+{"query": "What is the incident severity classification?", "expected_route": "vector"}
+{"query": "How does customer onboarding work?", "expected_route": "vector"}
+{"query": "What are the code of conduct rules?", "expected_route": "vector"}
+{"query": "How are vendor risks assessed?", "expected_route": "vector"}
+{"query": "What are the top 5 products by revenue?", "expected_route": "sql"}
+{"query": "How many orders were placed in 2024?", "expected_route": "sql"}
+{"query": "What is the average product rating?", "expected_route": "sql"}
+{"query": "Which customers placed more than 10 orders?", "expected_route": "sql"}
+{"query": "Total revenue per month this year?", "expected_route": "sql"}
+{"query": "How many products in each category?", "expected_route": "sql"}
+{"query": "What is the average order value?", "expected_route": "sql"}
+{"query": "Top 3 cities by customer count?", "expected_route": "sql"}
+{"query": "Show products with zero reviews", "expected_route": "sql"}
+{"query": "What percentage of orders are cancelled?", "expected_route": "sql"}
+{"query": "List the 10 most expensive products", "expected_route": "sql"}
+{"query": "How many items were sold per product?", "expected_route": "sql"}
+{"query": "What is total revenue from Electronics?", "expected_route": "sql"}
+{"query": "Count orders by status", "expected_route": "sql"}
+{"query": "Average shipping time by month?", "expected_route": "sql"}
+{"query": "What is the return policy for orders above $500?", "expected_route": "hybrid"}
+{"query": "How does our SLA compare to the average response time in Q4?", "expected_route": "hybrid"}
+{"query": "What training is recommended for employees in departments with low review scores?", "expected_route": "hybrid"}
+{"query": "Which vendor policies apply to our top-spending product categories?", "expected_route": "hybrid"}
+{"query": "What compliance requirements exist for our highest-revenue customer segments?", "expected_route": "hybrid"}
